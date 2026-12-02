@@ -1,9 +1,8 @@
 /*
-Author: Xinyu Jia（Felica）
-Help received from:Adam Eileen
-Help given to:Eileen Adam
-License:MIT
+Author: Xinyu Jia (C00304524)
+License: MIT
 */
+
 package main
 
 import (
@@ -19,19 +18,18 @@ var mu sync.Mutex
 var cond = sync.NewCond(&mu)
 
 func doStuff(goNum int, wg *sync.WaitGroup) bool {
-	// Part A
 	time.Sleep(1 * time.Second)
 	fmt.Printf("Part A %d\n", goNum)
 
 	mu.Lock()
 	count++
 	if count == totalRoutines {
-		cond.Broadcast() 
+		cond.Broadcast()
 	} else {
-		cond.Wait() 
+		cond.Wait()
+	}
 	mu.Unlock()
 
-	// Part B
 	fmt.Printf("Part B %d\n", goNum)
 	wg.Done()
 	return true

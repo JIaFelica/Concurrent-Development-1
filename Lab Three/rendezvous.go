@@ -20,7 +20,6 @@ var count int
 const threadCount = 5
 
 func WorkWithRendezvous(wg *sync.WaitGroup, Num int) bool {
-
 	X := time.Duration(rand.IntN(5))
 	time.Sleep(X * time.Second)
 	fmt.Println("Part A", Num)
@@ -28,10 +27,8 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int) bool {
 	mu.Lock()
 	count++
 	if count == threadCount {
-
 		cond.Broadcast()
 	} else {
-
 		cond.Wait()
 	}
 	mu.Unlock()
