@@ -2,14 +2,18 @@
 
 Coursework repository for the Concurrent and Distributed Systems module.
 
+```
+Repository: https://github.com/JIaFelica/Concurrent-Development-1
+```
+
 ## Contents
 
-| Folder | Topic | Language |
-|--------|-------|----------|
-| `CD Lab1` | Barrier, mutex, semaphore, rendezvous, signalling and atomic operations | Go |
-| `Lab Four` | Barrier implementation | Go |
+| Folder     | Topic                                                                               | Language   |
+| ---------- | ----------------------------------------------------------------------------------- | ---------- |
+| `CD Three` | Barrier, mutex, semaphore, rendezvous, signalling and atomic operations             | Go         |
+| `Lab Four` | Barrier implementation                                                              | Go         |
 | `Lab Five` | Dining Philosophers problem, solved with a hand-written semaphore and with channels | C++ and Go |
-| `Lab Six` | Bounded buffer (`SafeBuffer`) and event (`Event`), used by producers and consumers | C++ |
+| `Lab Six`  | Bounded buffer (`SafeBuffer`) and event (`Event`), used by producers and consumers  | C++        |
 
 ## Lab Five in detail
 
