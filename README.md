@@ -2,18 +2,62 @@
 
 Coursework repository for the Concurrent and Distributed Systems module.
 
-```
 Repository: https://github.com/JIaFelica/Concurrent-Development-1
-```
 
 ## Contents
 
-| Folder     | Topic                                                                               | Language   |
-| ---------- | ----------------------------------------------------------------------------------- | ---------- |
-| `CD Three` | Barrier, mutex, semaphore, rendezvous, signalling and atomic operations             | Go         |
-| `Lab Four` | Barrier implementation                                                              | Go         |
-| `Lab Five` | Dining Philosophers problem, solved with a hand-written semaphore and with channels | C++ and Go |
-| `Lab Six`  | Bounded buffer (`SafeBuffer`) and event (`Event`), used by producers and consumers  | C++        |
+| Folder     | Topic                                                                                   | Language   |
+| ---------- | --------------------------------------------------------------------------------------- | ---------- |
+| `Lab One`  | Go basics: factorial, recursive Fibonacci, higher-order function, closure, slice      | Go         |
+| `Lab Two`  | Concurrency essentials: mutex, atomic counter, channel signalling, channel semaphore, weighted semaphore | Go |
+| `Lab Three`| Simple barrier and rendezvous: mutex+condition barrier, Go rendezvous, sequential vs parallel Fibonacci, C++ semaphore barrier | Go and C++ |
+| `Lab Four` | Reusable barrier: atomic counter with unbuffered-channel chain, barrier abstract data type | Go |
+| `Lab Five` | Dining Philosophers problem, solved with a hand-written semaphore and with channels    | C++ and Go |
+| `Lab Six`  | Bounded buffer (`SafeBuffer`) and event (`Event`), used by producers and consumers      | C++        |
+
+## Lab One in detail
+
+`samples.go` is the introductory Go example before the concurrency topics:
+
+- `factorial(N)`: iterative factorial with a non-positive guard.
+- `fib(N)`: recursive Fibonacci.
+- `applyMap`: higher-order function that applies a function to every slice element in place.
+- A closure (`addOne`) and a slice example round the file off.
+
+Run: `go run samples.go`. Enter a number to see its factorial and Fibonacci number; enter 0 to stop the loop.
+
+## Lab Two in detail
+
+Five standalone examples of basic synchronisation building blocks:
+
+- `mutex.go`: 10 goroutines increment a shared counter under a mutex; the final count is 10000.
+- `atomic.go`: the same counter built on `atomic.Int64` instead of a lock; the final count is 10000.
+- `signalling.go`: two goroutines synchronise through a bool channel.
+- `semaphore.go`: a buffered channel limits 4 tasks running at the same time.
+- `sem-ex.go`: a weighted semaphore from `golang.org/x/sync` over Collatz step counts.
+
+Run each file individually with `go run <file>.go`. `go.mod` and `go.sum` pin the one external module (`golang.org/x/sync`) used by `sem-ex.go`.
+
+## Lab Three in detail
+
+Simple barrier and rendezvous examples, in both Go and C++:
+
+- `barrier.go`: 10 goroutines, mutex + condition variable barrier.
+- `rendezvous.go`: 5 goroutines rendezvous through a condition variable.
+- `fibParallel.go`: sequential Fibonacci compared with a parallel recursive version; both results match for every N.
+- `rendezvous.cpp` with `Semaphore.cpp` / `Semaphore.h`: C++ rendezvous barrier built on two semaphores.
+
+Go: `go run barrier.go` (and the other Go files).
+C++: `g++ rendezvous.cpp Semaphore.cpp -o rendezvous -std=c++11 -pthread`.
+
+## Lab Four in detail
+
+Two barrier implementations organised as reusable-style code:
+
+- `barrier2.go`: atomic arrival counter and an unbuffered-channel chain release.
+- `barrierStruct.go`: barrier abstract data type (`createBarrier`, `wait()`) wrapped in a struct with a mutex, channel and arrival count.
+
+Run: `go run barrier2.go` and `go run barrierStruct.go`.
 
 ## Lab Five in detail
 
@@ -28,9 +72,6 @@ Repository: https://github.com/JIaFelica/Concurrent-Development-1
 Both versions prevent the classic deadlock with the odd-even strategy: odd
 philosophers pick up the left fork first, even philosophers pick up the right
 fork first, which removes the circular-wait condition.
-
-Build and run instructions, required libraries, known issues and the licence
-for each lab are documented in that lab's own `README` file.
 
 ## Lab Six in detail
 

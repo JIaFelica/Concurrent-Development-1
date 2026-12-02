@@ -1,9 +1,8 @@
 /*
-Author: Xinyu Jia（Felica）
-Help received from:Eileen
-Help given to:Eileen
-License:MIT
+Author: Xinyu Jia (C00304524)
+License: MIT
 */
+
 package main
 
 import (
@@ -21,27 +20,22 @@ type barrier struct {
 }
 
 func createBarrier(N int) barrier {
-	theBarrier := barrier{
+	return barrier{
 		theChan: make(chan struct{}),
 		total:   N,
 		count:   0,
 	}
-	return theBarrier
 }
 
 func (b *barrier) wait() {
 	b.theLock.Lock()
 	b.count++
 	if b.count == b.total {
-
-		fmt.Println("here")
 		b.theLock.Unlock()
 		for i := 0; i < b.total-1; i++ {
 			b.theChan <- struct{}{}
 		}
 	} else {
-		currentCount := b.count
-		fmt.Println(currentCount)
 		b.theLock.Unlock()
 		<-b.theChan
 	}
