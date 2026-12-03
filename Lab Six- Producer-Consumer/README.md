@@ -2,7 +2,7 @@ SafeBuffer and Event
 ====================
 
 Module: Concurrent and Distributed Systems
-Student: Xinyu Jia
+Student: Jia Xinyu (C00304524)
 
 Repository: https://github.com/JIaFelica/Concurrent-Development-1
 
@@ -27,7 +27,7 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ----------
 
 - Dr. Joseph Kehoe : original Semaphore, Event.h and SafeBuffer.h templates
-- Jia Xinyu       : Semaphore fix, Event and SafeBuffer implementations,
+- Jia Xinyu (C00304524) : Semaphore fix, Event and SafeBuffer implementations,
             producer/consumer program and this README
 3. How to Install and Run
 

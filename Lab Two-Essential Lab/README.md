@@ -60,6 +60,7 @@ semaphore.go    - buffered channel used as a semaphore, max 4 goroutines
 sem-ex.go       - weighted semaphore from x/sync, one goroutine per
                   Collatz step count.
 go.mod / go.sum - module definition and pinned dependency.
+LICENSE         - MIT licence text.
 
 7. Any Other Relevant Information
 ---------------------------------

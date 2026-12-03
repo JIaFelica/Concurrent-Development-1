@@ -70,6 +70,7 @@ mutualEx.cpp     - 100 threads each increment a shared counter 1000
 Semaphore.h      - Semaphore class declaration: Wait, timed Wait, Signal.
 Semaphore.cpp    - Semaphore implementation on std::mutex and
                    std::condition_variable.
+LICENSE          - MIT licence text.
 Makefile         - Working build file for both programs (on a system
                    that has make), kept at the project root beside the
                    source files.

@@ -52,6 +52,7 @@ barrierStruct.go - barrier struct (theChan, theLock, total, count) with a
                    createBarrier(N) constructor and a wait() method.
                    WorkWithRendezvous runs Part A, calls wait(), then
                    Part B.
+LICENSE          - MIT licence text for the authored barrier code.
 
 7. Any Other Relevant Information
 ---------------------------------

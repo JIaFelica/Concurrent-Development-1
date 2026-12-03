@@ -2,7 +2,7 @@ Lab Five: Dining Philosophers Problem
 =====================================
 
 Module: Concurrent and Distributed Systems - Lab Five
-Student:Xinyu  Jia 
+Student: Jia Xinyu (C00304524)
 
 Repository: https://github.com/JIaFelica/Concurrent-Development-1
 
@@ -30,7 +30,7 @@ file, and the licence terms are in the LICENSE file in this repository.
 ---------------------
 
 - Dr. Joseph Kehoe  : original C++ and Go template code
-- Jia Xinyu         : Semaphore implementation, deadlock solution,
+- Jia Xinyu (C00304524) : Semaphore implementation, deadlock solution,
                   Go channel solution, README and licence information
 3. How to Install and Run
 
