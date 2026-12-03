@@ -4,9 +4,12 @@ Lab Five: Dining Philosophers Problem
 Module: Concurrent and Distributed Systems - Lab Five
 Student:Xinyu  Jia 
 
+Repository: https://github.com/JIaFelica/Concurrent-Development-1
 
 1. Project Licence
+
 ------------------
+
 GNU General Public License v3.0 (GPL-3.0).
 
 This program is free software: you can redistribute it and/or modify
@@ -22,16 +25,17 @@ GNU General Public License for more details.
 The full licence notice is also present in the header of every source
 file, and the licence terms are in the LICENSE file in this repository.
 
-
 2. Authors of Project
+
 ---------------------
+
 - Dr. Joseph Kehoe  : original C++ and Go template code
 - Jia Xinyu         : Semaphore implementation, deadlock solution,
-                      Go channel solution, README and licence information
-
-
+                  Go channel solution, README and licence information
 3. How to Install and Run
+
 -------------------------
+
 No installation step is required: the project is plain source code that
 is compiled directly.
 
@@ -49,9 +53,10 @@ Go version:
     go run dinPhil.go
     (stop with Ctrl+C)
 
-
 4. Required Libraries and Platform Issues
+
 -----------------------------------------
+
 C++: C++11 or later, plus the pthread library (-pthread).
      Developed and tested on Ubuntu 24.04 running under WSL2 on Windows 11
      with g++ 15. No third-party libraries are used.
@@ -75,9 +80,10 @@ Platform issues encountered and resolved:
      Replaced with std::this_thread::sleep_for so the C++ version builds
      unchanged on Windows, Linux and macOS.
 
-
 5. TO DO / Known Issues
+
 -----------------------
+
 Completed from the original template's MISSING list:
   [x] README written
   [x] Full licence information added (file headers + LICENSE file)
@@ -85,20 +91,21 @@ Completed from the original template's MISSING list:
   [x] Deadlock removed (odd-even fork acquisition strategy)
 
 Remaining limitations (not required by the lab):
-  - Both versions run forever by design; they are stopped with Ctrl+C.
-  - No controlled shutdown / signal handling is implemented.
-  - The number of philosophers is a compile-time constant (5) and the
-    fork index geometry (index, index+1) assumes a ring of 5.
-  - The C++ version has not been extended to log timestamps or to
-    produce statistics; the console output is the only evidence.
-  - In the Go version the random duration is rand.IntN(5), which can
-    return 0, so a philosopher may occasionally think or eat for zero
-    seconds and appear to act twice in a row. This comes from the original
-    template and does not affect correctness.
 
-
+- Both versions run forever by design; they are stopped with Ctrl+C.
+- No controlled shutdown / signal handling is implemented.
+- The number of philosophers is a compile-time constant (5) and the
+  fork index geometry (index, index+1) assumes a ring of 5.
+- The C++ version has not been extended to log timestamps or to
+  produce statistics; the console output is the only evidence.
+- In the Go version the random duration is rand.IntN(5), which can
+  return 0, so a philosopher may occasionally think or eat for zero
+  seconds and appear to act twice in a row. This comes from the original
+  template and does not affect correctness.
 6. List of Files and What They Contain
+
 --------------------------------------
+
 LICENSE          - GNU GPL v3 licence terms for this project.
 README           - This file.
 .gitignore       - Excludes compiled binaries from version control.
@@ -117,9 +124,10 @@ dinPhil.go       - The Go Dining Philosophers program. Each fork is a
                    buffered channel of capacity 1, used as a binary
                    semaphore; the same odd-even strategy prevents deadlock.
 
-
 7. Any Other Relevant Information
+
 ---------------------------------
+
 The problem
   Five philosophers sit around a circular table with five forks. Each
   philosopher alternates between thinking and eating, and needs both the
@@ -145,9 +153,10 @@ Observed behaviour
   philosophers ever hold the same fork at the same time.
 
 Alternative solutions that could be used
-  - Limit the number of philosophers allowed to pick up forks at once to
-    four, so at least one can always get both.
-  - Use a timeout on the second Wait() and release the first fork on
-    failure (already supported by Semaphore::Wait(duration)).
-  - Introduce a single arbitrator semaphore around the whole table
-    (correct but reduces concurrency to one eater at a time).
+
+- Limit the number of philosophers allowed to pick up forks at once to
+  four, so at least one can always get both.
+- Use a timeout on the second Wait() and release the first fork on
+  failure (already supported by Semaphore::Wait(duration)).
+- Introduce a single arbitrator semaphore around the whole table
+  (correct but reduces concurrency to one eater at a time).

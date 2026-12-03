@@ -19,12 +19,13 @@ template are derivatives of the course templates by Dr. Joseph Kehoe.
 -------------------------
 Go 1.22 or later. Each Go file is a standalone program:
 
-    go run barrier.go
-    go run rendezvous.go
+    go run Barrier/barrier.go
+    go run Rendezvous/rendezvous.go
     go run fibParallel.go
 
-C++ version (g++ with pthread):
+C++ version (g++ with pthread), from the Rendezvous folder:
 
+    cd Rendezvous
     g++ rendezvous.cpp Semaphore.cpp -o rendezvous -std=c++11 -pthread
     ./rendezvous
 
@@ -53,25 +54,30 @@ Remaining limitations:
 
 6. List of Files and What They Contain
 --------------------------------------
-barrier.go        - 10 goroutines. Each runs Part A, increments the count
-                    under the mutex, and waits on the condition variable.
-                    The last goroutine broadcasts and everyone continues
-                    to Part B.
-rendezvous.go     - 5 goroutines finish Part A, wait at the condition
-                    variable, then run Part B.
-fibParallel.go    - Compares sequential fib(N) with a parallel parFib(N)
-                    that spawns two goroutines for N-1 and N-2. Prints
-                    both results for N = 0, 5, ..., 45.
-rendezvous.cpp    - C++ rendezvous barrier. One mutex semaphore protects
-                    the arrival count; one barrier semaphore releases all
-                    threads once the count reaches threadCount.
-Semaphore.cpp     - Semaphore::Wait() (P operation) and Signal()
-                    (V operation) built on std::mutex and
-                    std::condition_variable.
-Semaphore.h       - Semaphore class declaration, including the templated
-                    timed Wait member function.
-Makefile1         - Build script for the C++ version.
-.gitignore        - Excludes the compiled binary and object files.
+Barrier/barrier.go    - 10 goroutines. Each runs Part A, increments the
+                        count under the mutex, and waits on the condition
+                        variable. The last goroutine broadcasts and
+                        everyone continues to Part B.
+Barrier/README.md     - Run instructions and details for the Barrier task.
+Barrier/LICENCE       - MIT licence for the Barrier code.
+Rendezvous/rendezvous.go  - 5 goroutines finish Part A, wait at the
+                            condition variable, then run Part B.
+Rendezvous/rendezvous.cpp - C++ rendezvous barrier. One mutex semaphore
+                            protects the arrival count; one barrier semaphore
+                            releases all threads once the count reaches
+                            threadCount.
+Rendezvous/Semaphore.cpp  - Semaphore::Wait() (P operation) and Signal()
+                            (V operation) built on std::mutex and
+                            std::condition_variable.
+Rendezvous/Semaphore.h    - Semaphore class declaration, including the
+                            templated timed Wait member function.
+Rendezvous/Makefile1      - Build script for the C++ version.
+Rendezvous/README.md      - Run instructions and details for the Rendezvous task.
+Rendezvous/LICENCE        - MIT licence for the Rendezvous code.
+fibParallel.go        - Compares sequential fib(N) with a parallel parFib(N)
+                        that spawns two goroutines for N-1 and N-2. Prints
+                        both results for N = 0, 5, ..., 45.
+.gitignore            - Excludes the compiled binary and object files.
 
 7. Any Other Relevant Information
 ---------------------------------

@@ -8,14 +8,15 @@ Repository: https://github.com/JIaFelica/Concurrent-Development-1
 
 | Folder     | Topic                                                                                   | Language   |
 | ---------- | --------------------------------------------------------------------------------------- | ---------- |
-| `Lab One`  | Go basics: factorial, recursive Fibonacci, higher-order function, closure, slice      | Go         |
-| `Lab Two`  | Concurrency essentials: mutex, atomic counter, channel signalling, channel semaphore, weighted semaphore | Go |
-| `Lab Three`| Simple barrier and rendezvous: mutex+condition barrier, Go rendezvous, sequential vs parallel Fibonacci, C++ semaphore barrier | Go and C++ |
-| `Lab Four` | Reusable barrier: atomic counter with unbuffered-channel chain, barrier abstract data type | Go |
-| `Lab Five` | Dining Philosophers problem, solved with a hand-written semaphore and with channels    | C++ and Go |
-| `Lab Six`  | Bounded buffer (`SafeBuffer`) and event (`Event`), used by producers and consumers      | C++        |
+| `Samples（Set-up Lab）`       | Go basics: factorial, recursive Fibonacci, higher-order function, closure, slice      | Go         |
+| `Lab One-The Basics`          | Thread ordering and mutual exclusion with semaphores                                    | C++        |
+| `Lab Two-Essential Lab`       | Concurrency essentials: mutex, atomic counter, channel signalling, channel semaphore, weighted semaphore | Go |
+| `Lab Three-Simple Barrier`    | Simple barrier and rendezvous: mutex+condition barrier, Go rendezvous, sequential vs parallel Fibonacci, C++ semaphore barrier | Go and C++ |
+| `Lab Four-Reusable Barrier`   | Reusable barrier: atomic counter with unbuffered-channel chain, barrier abstract data type | Go |
+| `Lab Five-DiningPhilosophers` | Dining Philosophers problem, solved with a hand-written semaphore and with channels    | C++ and Go |
+| `Lab Six- Producer-Consumer`   | Bounded buffer (`SafeBuffer`) and event (`Event`), used by producers and consumers      | C++        |
 
-## Lab One in detail
+## Samples (Set-up Lab) in detail
 
 `samples.go` is the introductory Go example before the concurrency topics:
 
@@ -25,6 +26,20 @@ Repository: https://github.com/JIaFelica/Concurrent-Development-1
 - A closure (`addOne`) and a slice example round the file off.
 
 Run: `go run samples.go`. Enter a number to see its factorial and Fibonacci number; enter 0 to stop the loop.
+
+## Lab One-The Basics in detail
+
+Two C++ thread examples built on the hand-written `Semaphore` class:
+
+- `helloThreads.cpp`: two threads ordered by a semaphore that starts at 0. `taskOne` prints first and signals; `taskTwo` waits, then prints second.
+- `mutualEx.cpp`: 100 threads each increment a shared counter 1000 times. A binary semaphore (initial count 1) guards every increment, so the final count is `100000`.
+
+Build (Windows MinGW):
+
+    g++ -std=c++11 helloThreads.cpp Semaphore.cpp -o helloThreads.exe
+    g++ -std=c++11 mutualEx.cpp Semaphore.cpp -o mutualEx.exe
+
+On Linux/WSL add `-pthread`. The teacher's progressive Makefile templates are archived under `Makefiles/`; the working `Makefile` sits at the folder root.
 
 ## Lab Two in detail
 

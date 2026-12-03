@@ -1,8 +1,0 @@
-CC=g++
-CFLAGS=-std=c++11 -pthread
-
-rendezvous: rendezvous.cpp Semaphore.cpp Semaphore.h
-	$(CC) $(CFLAGS) rendezvous.cpp Semaphore.cpp -o rendezvous
-
-clean:
-	rm -f rendezvous
